@@ -10,11 +10,12 @@
 
 ## Start Here (5-Minute Overview)
 
-1. **Read safety rules first:** [SAFETY.md](SAFETY.md) (electrical isolation, flammable R290 refrigerant rules, walk-in entrapment release latch, compressor protection).
-2. **Source your parts locally:** [BOM.csv](BOM.csv) — filter `category=core` for the lowest-cost controller + thermal-bank build. Every row includes `sourcing_tier`, `local_equivalent`, `repairability_note`, `salvage_source`, and `eol_disposal`.
-3. **Follow the step-by-step build guide:** [BUILD-GUIDE.md](BUILD-GUIDE.md) (wiring, PCM saltwater mixing, chamber insulation, and bench dry-run checklist).
-4. **Verify before powering a compressor:** run the native firmware and dashboard tests below, then complete the dry-run relay & sensor-fault test in Section 5 of [BUILD-GUIDE.md](BUILD-GUIDE.md).
-5. **Measure impact honestly:** see [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md) and [docs/TELEMETRY.md](docs/TELEMETRY.md) for the `sdg-impact-v1` schema, plus [docs/COOP-WORKSHOP.md](docs/COOP-WORKSHOP.md) for local pay-as-you-store co-ops.
+1. **New to electronics or cold rooms?** Start with **[START-HERE.md](START-HERE.md)** (zero-jargon guide with household tools, 🟢/🟡/🔴 skill badges, and a 30-second phone photo safety check).
+2. **Read safety rules first:** [SAFETY.md](SAFETY.md) (electrical isolation, flammable R290 refrigerant rules, walk-in entrapment release latch, compressor protection).
+3. **Where to buy parts locally:** **[SHOPPING-GUIDE.md](SHOPPING-GUIDE.md)** ("Show This to the Shopkeeper" cards grouped by real local stores) or technical [BOM.csv](BOM.csv).
+4. **Size your room online first:** Try the free **[24h/48h Solar Cold Room Simulator](https://open-solar-coldroom-kit.yamesai.workers.dev/)** (includes printable Shopkeeper Cards!).
+5. **Follow the full technical build guide:** [BUILD-GUIDE.md](BUILD-GUIDE.md) (wiring, PCM saltwater mixing, chamber insulation, and bench dry-run checklist).
+6. **Measure impact honestly:** see [docs/SDG-IMPACT.md](docs/SDG-IMPACT.md) and [docs/TELEMETRY.md](docs/TELEMETRY.md) for the `sdg-impact-v1` schema, plus [docs/COOP-WORKSHOP.md](docs/COOP-WORKSHOP.md) for local pay-as-you-store co-ops.
 
 ---
 
@@ -48,8 +49,10 @@ The controller outputs dry-contact / SSR control signals designed for qualified 
 
 | Path | What it is |
 |---|---|
+| [START-HERE.md](START-HERE.md) | **Complete beginner's guide** (plain English, tools, 10-min first win, photo safety check) |
+| [SHOPPING-GUIDE.md](SHOPPING-GUIDE.md) | Printable **"Show This to the Shopkeeper"** local sourcing cards grouped by shop |
 | [SAFETY.md](SAFETY.md) | Electrical, refrigerant (R290), entrapment, food-safety, and regulatory hazards |
-| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Step-by-step assembly, PCM thermal-bank prep, and dry-run power-up checklist |
+| [BUILD-GUIDE.md](BUILD-GUIDE.md) | Technical step-by-step assembly, PCM thermal-bank prep, and dry-run power-up checklist |
 | [BOM.csv](BOM.csv) | Country-adaptable parts list (core vs. optional, local equivalents, circularity/repair/EoL notes) |
 | [docs/WIRING.md](docs/WIRING.md) | Wiring diagram (Mermaid) and ESP32 / Pico 2 pinout table |
 | [docs/TELEMETRY.md](docs/TELEMETRY.md) | `$SCR,1` UART line protocol, spoilage/CO₂ estimate method, and `sdg-impact-v1` schema |

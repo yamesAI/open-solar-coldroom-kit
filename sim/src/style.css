@@ -644,6 +644,172 @@ footer.site-footer {
   gap: 0.75rem;
 }
 
+/* Beginner Walkthrough & Printable Shopkeeper Cards */
+.recipe-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border-inline-start: 4px solid var(--brand);
+  background: var(--surface-alt);
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.filter-btn[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.shop-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  break-inside: avoid;
+}
+
+.shop-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: 0.98rem;
+}
+
+.shop-card p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.shop-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.skill-pill {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.shop-qty {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.clerk-quote {
+  margin: 0.2rem 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border-inline-start: 3px solid var(--brand);
+  font-size: 0.85rem;
+}
+
+.clerk-quote span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+.dont-buy {
+  color: var(--bad);
+  font-size: 0.82rem;
+}
+
+.beginner-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.step-tile {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  background: var(--surface-alt);
+  font-size: 0.86rem;
+}
+
+.step-tile strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.photo-check-box {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 10px;
+  border: 1px dashed var(--brand);
+  background: var(--surface-alt);
+}
+
+@media print {
+  .topbar,
+  #simulator,
+  #sizing-table,
+  #faq,
+  .filter-bar,
+  .photo-check-box,
+  footer.site-footer {
+    display: none !important;
+  }
+
+  body,
+  .card,
+  .shop-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .shop-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Fallback for older browsers without accent-color */
 @supports not (accent-color: var(--brand)) {
   input[type='range'] {

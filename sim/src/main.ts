@@ -12,6 +12,12 @@ import {
   type SimResult,
   type WeatherProfile,
 } from './sim/thermalModel.ts';
+import {
+  PHOTO_CHECK_PROMPT,
+  renderLivePcmRecipe,
+  renderShopkeeperCards,
+  type SkillTier,
+} from './ui/beginnerGuide.ts';
 import { drawEnergyChart, drawThermalChart } from './ui/charts.ts';
 import { renderColdRoomSchematic } from './ui/schematic.ts';
 
@@ -20,6 +26,7 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
 let currentParams: SimParams = { ...PRESETS[0].params };
 let currentResult: SimResult = runThermalSimulation(currentParams);
 let activePresetId = PRESETS[0].id;
+let activeSkillFilter: SkillTier = 'all';
 let scrubIndex: number | null = null;
 
 function setVal(id: string, val: string): void {
@@ -101,6 +108,9 @@ function renderKpis(res: SimResult): void {
 
   $('uart-sample').textContent = res.sampleUartLine;
   $('sdg-json-preview').textContent = JSON.stringify(res.sdgSummary, null, 2);
+
+  const recipeEl = document.getElementById('live-pcm-recipe');
+  if (recipeEl) recipeEl.innerHTML = renderLivePcmRecipe(currentParams);
 }
 
 function renderPointInspector(idx: number | null): void {
@@ -176,9 +186,44 @@ function renderPresets(): void {
   });
 }
 
+function setupBeginnerSection(): void {
+  const cardsHost = document.getElementById('shopkeeper-cards-host');
+  if (cardsHost) {
+    cardsHost.innerHTML = renderShopkeeperCards(activeSkillFilter);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSkillFilter = (btn.dataset.skillFilter as SkillTier) || 'all';
+      document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      if (cardsHost) cardsHost.innerHTML = renderShopkeeperCards(activeSkillFilter);
+    });
+  });
+
+  document.getElementById('btn-print-cards')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  const copyBtn = document.getElementById('btn-copy-photo-prompt');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(PHOTO_CHECK_PROMPT);
+      copyBtn.textContent = 'Copied! Paste into Gemini or send to a mentor';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Phone Photo Safety Check Prompt';
+      }, 3000);
+    } catch {
+      copyBtn.textContent = 'Select & copy the prompt box below';
+    }
+  });
+}
+
 function boot(): void {
   renderPresets();
   syncControlsFromParams();
+  setupBeginnerSection();
 
   const controlIds = [
     'sel-duration', 'sl-vol', 'sel-insulation', 'chk-shaded', 'sl-amb',

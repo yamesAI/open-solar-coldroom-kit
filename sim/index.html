@@ -109,6 +109,7 @@
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#simulator">24h/48h Simulator</a>
+          <a href="#beginner-guide">Beginner &amp; Shopkeeper Cards</a>
           <a href="#sizing-table">PCM Sizing Reference</a>
           <a href="#sdg-panel">SDG Telemetry</a>
           <a href="#faq">FAQ</a>
@@ -342,8 +343,66 @@
         </div>
       </section>
 
-      <!-- Crawlable Reference Table & Real-Question FAQ (Always visible in initial HTML for SEO & AEO) -->
+      <!-- Beginner Walkthrough, Shopkeeper Cards, Reference Table & Real-Question FAQ (Always visible in HTML) -->
       <section class="guide-section">
+        <section id="beginner-guide" class="card" aria-labelledby="beginner-heading">
+          <h2 id="beginner-heading">Zero-Experience Beginner Guide &amp; &ldquo;Show This to the Shopkeeper&rdquo; Cards</h2>
+          <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">
+            Never built electronics or a cold room before? Start here. Take screenshots or print these cards to hand directly to local shop clerks—no engineering vocabulary needed.
+          </p>
+
+          <div id="live-pcm-recipe" class="recipe-banner" aria-live="polite">
+            <strong>Your Live Ice-Jug Recipe:</strong> For a 140 kg brine thermal bank, buy 32× clean 5-liter food-grade HDPE plastic jugs, fill each 90% full (4.4 L), and dissolve 175 g of plain non-iodized kitchen salt per jug.
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filter parts by skill level">
+              <button type="button" class="filter-btn" data-skill-filter="all" aria-pressed="true">All Core Parts</button>
+              <button type="button" class="filter-btn" data-skill-filter="easy" aria-pressed="false">🟢 Anyone Can Do</button>
+              <button type="button" class="filter-btn" data-skill-filter="shop" aria-pressed="false">🟡 Local Shop Help</button>
+              <button type="button" class="filter-btn" data-skill-filter="pro" aria-pressed="false">🔴 Licensed Pro ONLY</button>
+            </div>
+            <button type="button" id="btn-print-cards" class="btn btn-primary">
+              🖨️ Print / Save PDF Shopkeeper Cards
+            </button>
+          </div>
+
+          <div id="shopkeeper-cards-host" class="shop-grid"></div>
+
+          <div class="beginner-steps" aria-label="5-step beginner build roadmap">
+            <div class="step-tile">
+              <strong>Step 1 · 10-Min First Win 🟢</strong>
+              Plug the $5 ESP32/Pico 2 brain into USB and load software (1-click Web Serial or drag-and-drop <code>.uf2</code>—no coding!) so the small screen lights up first.
+            </div>
+            <div class="step-tile">
+              <strong>Step 2 · Ice-Jug Bank 🟢</strong>
+              Fill food-grade plastic jugs only 90% full (water or 4% kitchen salt) and space them 2 cm apart for airflow. Verify walk-in inside safety release latch!
+            </div>
+            <div class="step-tile">
+              <strong>Step 3 · Clip Probes (Power OFF) 🟢</strong>
+              Mount the brain box <strong>OUTSIDE</strong> the room. Clip 3 waterproof probes (room, fins, ice jug) and test one in ice water to verify <code>0.0 °C</code>.
+            </div>
+            <div class="step-tile">
+              <strong>Step 4 · Phone Photo Check 📸</strong>
+              Snap one bright photo of your outside control box before powering up and run the safety checklist prompt below with Gemini or a mentor.
+            </div>
+            <div class="step-tile">
+              <strong>Step 5 · Licensed HVAC Hookup 🔴</strong>
+              Have a certified local cooling technician connect the compressor, refrigerant lines (R290/R600a), and DC/AC breakers, then run an empty 24-hour pull-down test.
+            </div>
+          </div>
+
+          <div class="photo-check-box">
+            <strong>📸 30-Second Phone Photo Safety Check (Before Turning On Power!)</strong>
+            <p style="margin:0.35rem 0 0.6rem; font-size:0.86rem; color:var(--muted);">
+              Take a bright overhead photo of your wired control box, then copy this prompt into Gemini (or send to your local workshop mentor) to catch loose wire strands or reversed <code>+</code>/<code>−</code> leads before applying power:
+            </p>
+            <button type="button" id="btn-copy-photo-prompt" class="btn">
+              Copy Phone Photo Safety Check Prompt
+            </button>
+          </div>
+        </section>
+
         <div id="sizing-table" class="card">
           <h2>Solar Cold Room &amp; PCM Thermal-Battery Sizing Reference</h2>
           <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">

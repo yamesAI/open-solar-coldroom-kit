@@ -1,0 +1,7 @@
+.pio/
+__pycache__/
+*.pyc
+.pytest_cache/
+sessions/
+*.stl
+.DS_Store

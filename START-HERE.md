@@ -21,12 +21,20 @@ This guide explains how a solar ice-bank cold room keeps farm produce fresh for 
 
 ## How Does It Stay Cold All Night Without Huge Batteries? (Plain English)
 
+![Open-Source Off-Grid Solar Walk-In Cold Room — Cutaway Overview of the 5 Main Pieces](docs/images/coldroom-5-pieces-overview.jpg)
+
 Think of it like a giant picnic cooler with an automatic helper:
 
 1. **Free Daytime Sunlight:** Solar panels power a small cooling unit during sunny midday hours.
 2. **The Ice-Jug "Thermal Battery":** Instead of buying \$3,000 of giant lithium batteries, you fill ordinary food-safe plastic water jugs with clean water (or lightly salted water) and stack them inside the room. The daytime sun freezes those jugs solid!
 3. **Cold All Night:** After sunset, the frozen jugs slowly absorb heat—keeping vegetables, fruit, or milk crisp at **2 °C–8 °C** overnight while only using a tiny buffer battery for the brain and fan.
 4. **The \$5 Brain Box (Outside the Room):** Watches 3 thermometers (room air, cooling coil, and ice jugs) and a magnetic door switch. It protects the compressor from turning on/off too fast and melts frost off the coil automatically.
+
+---
+
+## Step-by-Step Visual Cheat Sheet (Print or Save to Phone)
+
+![Solar Cold Room Kit — 4-Step Beginner Assembly & Safety Guide](docs/images/coldroom-step-by-step-guide.jpg)
 
 ---
 

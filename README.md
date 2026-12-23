@@ -8,6 +8,8 @@
 
 ---
 
+![Open-Source Off-Grid Solar Walk-In Cold Room with Salt-Water Ice-Jug Thermal Battery](docs/images/coldroom-5-pieces-overview.jpg)
+
 ## Start Here (5-Minute Overview)
 
 1. **New to electronics or cold rooms?** Start with **[START-HERE.md](START-HERE.md)** (zero-jargon guide with household tools, 🟢/🟡/🔴 skill badges, and a 30-second phone photo safety check).

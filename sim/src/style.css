@@ -778,6 +778,45 @@ footer.site-footer {
   margin-bottom: 0.25rem;
 }
 
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.poster-card {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  break-inside: avoid;
+}
+
+.poster-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.poster-card figcaption {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.poster-card figcaption a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .photo-check-box {
   margin-top: 1rem;
   padding: 0.95rem 1rem;
@@ -793,19 +832,22 @@ footer.site-footer {
   #faq,
   .filter-bar,
   .photo-check-box,
+  .no-print,
   footer.site-footer {
     display: none !important;
   }
 
   body,
   .card,
-  .shop-card {
+  .shop-card,
+  .poster-card {
     background: #ffffff !important;
     color: #000000 !important;
     border-color: #94a3b8 !important;
   }
 
-  .shop-grid {
+  .shop-grid,
+  .poster-grid {
     grid-template-columns: 1fr 1fr;
   }
 }

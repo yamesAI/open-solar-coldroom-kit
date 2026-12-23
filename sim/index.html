@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Solar Cold Room Simulator &amp; PCM Thermal-Battery Sizing Tool</title>
+    <meta
+      name="description"
+      content="Free open-source 24h/48h solar cold storage simulator. Size PCM ice/brine thermal batteries, PV panels, LFP buffer, and estimate post-harvest food loss saved."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://open-solar-coldroom-kit.yamesai.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Solar Cold Room Simulator &amp; PCM Thermal-Battery Sizing Tool" />
+    <meta
+      property="og:description"
+      content="Interactive off-grid solar cold storage sizing tool with PCM thermal battery modeling, ESP32/Pico 2 firmware interlocks, and sdg-impact-v1 export."
+    />
+    <meta property="og:url" content="https://open-solar-coldroom-kit.yamesai.workers.dev/" />
+    <meta property="og:site_name" content="OpenSourceAlternativeEnergy" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Solar Cold Room Simulator &amp; PCM Sizing Tool" />
+    <meta
+      name="twitter:description"
+      content="Size an off-grid solar thermal-battery micro cold room before buying hardware. Open-source MIT plans built anywhere."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Open Solar Cold Room Thermal-Battery Simulator",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web Browser",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "url": "https://open-solar-coldroom-kit.yamesai.workers.dev/",
+            "description": "Free interactive 24-hour and 48-hour thermal-battery (PCM) solar cold storage sizing calculator and firmware state-machine simulator."
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "Open-Source Solar Thermal-Battery Micro Cold Room Kit (v1)",
+            "description": "MIT-licensed hardware plans, ESP32/RP2350 controller firmware, PCM brine thermal-battery guide, and circular BOM for off-grid smallholder food preservation.",
+            "author": {
+              "@type": "Organization",
+              "name": "OpenSourceAlternativeEnergy",
+              "url": "https://github.com/yamesAI/open-solar-coldroom-kit"
+            },
+            "dateModified": "2026-12-23",
+            "inLanguage": "en",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://open-solar-coldroom-kit.yamesai.workers.dev/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a solar thermal-battery (PCM) cold room?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A solar thermal-battery cold room uses daytime solar power to freeze or super-chill sealed water or saltwater jugs (Phase Change Material) inside an insulated chamber. At night or during cloudy weather, the frozen PCM absorbs heat and holds fresh produce at 2 °C–8 °C for 16–36 hours using only a small electrical buffer battery."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much PCM ice or brine do you need per cubic meter of cold storage?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A common rule of thumb for 2 °C–8 °C horticultural micro cold rooms is 15–25 kg of clean water (0 °C) or 3–5% food-salt brine (-2.5 °C) PCM per cubic meter of chamber volume. Each kilogram of water PCM stores roughly 92.8 Wh (334 kJ) of latent cooling energy when frozen, cutting required lithium battery storage by roughly 60–80% compared to battery-only cold rooms."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does an open-source solar cold room cost compared to turnkey systems?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Commercial turnkey off-grid solar cold rooms often cost $15,000–$40,000+ USD. The open-source ESP32/Pico 2 controller, 3x DS18B20 probes, SSR/contactor, NC door switch, and protection kit targets roughly $90–$180 USD in locally sourced commodity parts, while a complete locally built 1–3 metric ton chamber plus cooling unit and PV array can be assembled at a fraction of commercial turnkey prices depending on local materials."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why must the controller, relays, and battery be mounted outside the cold chamber?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Low-GWP natural refrigerants such as R290 (propane) and R600a are flammable gases, and cold chambers experience high humidity and condensation. Mounting the ESP32/Pico 2 controller, compressor relay/contactor, DC fuses, and LiFePO4 battery outside in a dry ventilated enclosure prevents electrical sparks inside the refrigerant zone and protects electronics from moisture."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          <span>Open Solar Cold Room Kit</span>
+          <span class="brand-badge">MIT · Build Anywhere</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#simulator">24h/48h Simulator</a>
+          <a href="#sizing-table">PCM Sizing Reference</a>
+          <a href="#sdg-panel">SDG Telemetry</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/yamesAI/open-solar-coldroom-kit" rel="noopener">GitHub Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero">
+        <h1>Solar Thermal-Battery Cold Room Sizing &amp; 24-Hour Simulator</h1>
+        <p>
+          <strong>Open Solar Cold Room Kit (v1)</strong> is an open-source, MIT-licensed off-grid cooling design that stores peak daytime sunlight as ice or food-salt brine in a <strong>Phase Change Material (PCM) thermal battery</strong>—cutting expensive lithium battery capacity and reducing 30–50% smallholder post-harvest spoilage to under 5% without vendor lock-in.
+        </p>
+        <div class="safety-strip" role="note">
+          <strong>Safety &amp; Verification Notice:</strong> Uncertified educational sizing bench. Real builds require qualified electrical and HVAC/R290 review, outside-mounted relays/batteries, and a mandatory mechanical inside safety release latch on walk-in rooms (see <code>SAFETY.md</code>). Never use for medical vaccines.
+        </div>
+      </section>
+
+      <section id="simulator" aria-label="Interactive Solar Cold Room Simulator">
+        <div id="preset-bar" class="preset-bar" role="group" aria-label="Climate and crop presets"></div>
+
+        <div class="sim-layout">
+          <!-- Left Controls Panel -->
+          <section class="card" aria-label="Cold room sizing parameters">
+            <h2>Chamber, Solar &amp; PCM Controls</h2>
+            <div class="controls-stack">
+              <div class="field">
+                <label class="field-head" for="sel-duration"><span>Simulation Window</span></label>
+                <select id="sel-duration">
+                  <option value="24">24 Hours (1 Diurnal Cycle)</option>
+                  <option value="48">48 Hours (2-Day Autonomy Test)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sel-weather"><span>Solar Weather Profile</span></label>
+                <select id="sel-weather">
+                  <option value="sunny">Clear Sunny (Peak Solar)</option>
+                  <option value="partly_cloudy">Partly Cloudy</option>
+                  <option value="day2_cloudy">Sunny Day 1 → Overcast Day 2</option>
+                  <option value="overcast">Monsoon / Heavy Overcast</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-vol">
+                  <span>Chamber Volume</span>
+                  <output id="out-vol" for="sl-vol">6 m³</output>
+                </label>
+                <input id="sl-vol" type="range" min="2" max="20" step="1" value="6" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sel-insulation"><span>Wall / Roof Insulation</span></label>
+                <select id="sel-insulation">
+                  <option value="pir_100">100 mm PIR Sandwich Panel (U = 0.22)</option>
+                  <option value="eps_150">150 mm EPS Foam + Vapor Barrier (U = 0.24)</option>
+                  <option value="reefer">Salvaged Refrigerated Box / Reefer (U = 0.26)</option>
+                  <option value="bio_250">250 mm Dry Straw-Clay / Rice Husk (U = 0.36)</option>
+                </select>
+              </div>
+
+              <label class="check-row" for="chk-shaded">
+                <input id="chk-shaded" type="checkbox" checked />
+                <span>Air-gapped solar canopy shades roof</span>
+              </label>
+
+              <div class="field">
+                <label class="field-head" for="sl-amb">
+                  <span>Peak Afternoon Ambient Temp</span>
+                  <output id="out-amb" for="sl-amb">33 °C</output>
+                </label>
+                <input id="sl-amb" type="range" min="20" max="45" step="1" value="33" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-pv">
+                  <span>Solar PV Array Size</span>
+                  <output id="out-pv" for="sl-pv">1.4 kWp</output>
+                </label>
+                <input id="sl-pv" type="range" min="0.4" max="4.0" step="0.1" value="1.4" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-batt">
+                  <span>LiFePO₄ Electrical Buffer</span>
+                  <output id="out-batt" for="sl-batt">2.4 kWh</output>
+                </label>
+                <input id="sl-batt" type="range" min="0.6" max="10.0" step="0.2" value="2.4" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-pcm">
+                  <span>PCM Thermal Battery Mass</span>
+                  <output id="out-pcm" for="sl-pcm">140 kg</output>
+                </label>
+                <input id="sl-pcm" type="range" min="0" max="400" step="10" value="140" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sel-pcm-chem"><span>PCM Chemistry (Food-Grade HDPE Jugs)</span></label>
+                <select id="sel-pcm-chem">
+                  <option value="brine_4pct">4% NaCl Food-Salt Brine (-2.5 °C freeze)</option>
+                  <option value="water_0c">Clean Water (0.0 °C freeze)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-comp">
+                  <span>Compressor Electrical Power</span>
+                  <output id="out-comp" for="sl-comp">550 W</output>
+                </label>
+                <input id="sl-comp" type="range" min="250" max="1500" step="50" value="550" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-target">
+                  <span>Target Room Setpoint</span>
+                  <output id="out-target" for="sl-target">4.0 °C</output>
+                </label>
+                <input id="sl-target" type="range" min="2" max="12" step="0.5" value="4" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-max-safe">
+                  <span>Max Safe Crop Temperature</span>
+                  <output id="out-max-safe" for="sl-max-safe">8.0 °C</output>
+                </label>
+                <input id="sl-max-safe" type="range" min="4" max="16" step="0.5" value="8" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-stored">
+                  <span>Fresh Produce Stored</span>
+                  <output id="out-stored" for="sl-stored">500 kg</output>
+                </label>
+                <input id="sl-stored" type="range" min="50" max="2000" step="50" value="500" />
+              </div>
+
+              <div class="field">
+                <label class="field-head" for="sl-doors">
+                  <span>Market Door Openings / Day</span>
+                  <output id="out-doors" for="sl-doors">14/day</output>
+                </label>
+                <input id="sl-doors" type="range" min="0" max="40" step="2" value="14" />
+              </div>
+
+              <label class="check-row" for="chk-door-fault">
+                <input id="chk-door-fault" type="checkbox" />
+                <span>Fault Lab: Leave door ajar 14:00–16:00 (pauses fan)</span>
+              </label>
+
+              <div class="actions-row">
+                <button type="button" id="btn-toggle-pcm" class="btn btn-primary">
+                  Compare Battery-Only (0 kg PCM)
+                </button>
+                <button type="button" id="btn-download-sdg" class="btn">
+                  Download sdg-impact-v1.json
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Results & Visualization Panel -->
+          <div class="charts-col">
+            <section class="kpi-grid" aria-label="Simulation summary metrics">
+              <div class="kpi">
+                <div class="kpi-label">Cold-Chain Compliance</div>
+                <div id="kpi-compliance" class="kpi-value ok">100.0%</div>
+                <div id="kpi-compliance-sub" class="kpi-sub">Target &le; 8.0 °C</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">PCM Latent Storage</div>
+                <div id="kpi-pcm-kwh" class="kpi-value">12.3 kWh</div>
+                <div id="kpi-pcm-sub" class="kpi-sub">Thermal battery bank</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Est. LFP Battery Saved</div>
+                <div id="kpi-lfp-saved" class="kpi-value ok">5.8 kWh</div>
+                <div id="kpi-lfp-sub" class="kpi-sub">Displaced by PCM jugs</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Est. Spoilage Avoided</div>
+                <div id="kpi-food" class="kpi-value ok">150 kg/day</div>
+                <div id="kpi-food-sub" class="kpi-sub">Unverified SDG 12.3 estimate</div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="chart-head">
+                <h2>24h / 48h Temperature &amp; Firmware State Trace</h2>
+                <div class="legend">
+                  <span><i class="dot" style="background:#059669"></i>Room °C</span>
+                  <span><i class="dot" style="background:#0284c7"></i>PCM °C</span>
+                  <span><i class="dot" style="background:#ea580c"></i>Ambient °C</span>
+                  <span><i class="dot" style="background:#f59e0b"></i>SOLAR_PCM</span>
+                  <span><i class="dot" style="background:#a855f7"></i>DEFROST</span>
+                </div>
+              </div>
+              <canvas id="chart-thermal" class="sim-canvas" height="270" aria-label="Temperature over time chart"></canvas>
+              <div id="scrub-readout" class="scrub-readout" aria-live="polite">Hover or drag across chart to inspect any minute.</div>
+            </section>
+
+            <section class="card">
+              <div class="chart-head">
+                <h2>Solar PV Input, PCM Freeze % &amp; LiFePO₄ Buffer SoC</h2>
+                <div class="legend">
+                  <span><i class="dot" style="background:#f59e0b"></i>Solar PV (W)</span>
+                  <span><i class="dot" style="background:#0284c7"></i>PCM Frozen %</span>
+                  <span><i class="dot" style="background:#7c3aed"></i>LFP Battery SoC %</span>
+                </div>
+              </div>
+              <canvas id="chart-energy" class="sim-canvas" height="200" aria-label="Energy and storage chart"></canvas>
+            </section>
+
+            <section class="card">
+              <h2>Live Cold Room Cross-Section &amp; Firmware UART Frame</h2>
+              <div id="schematic-host"></div>
+              <p style="margin:0.75rem 0 0.35rem; font-size:0.82rem; color:var(--muted);">
+                Live <code>$SCR,1</code> UART telemetry line (matches <code>firmware/lib/coldroom_core</code> &amp; <code>dashboard/telemetry.py</code>):
+              </p>
+              <code id="uart-sample" class="uart-code">$SCR,1,0,1,0,40,30,10,40,512,0,0,0,0*00</code>
+            </section>
+
+            <section id="sdg-panel" class="card">
+              <h2>Live Open SDG Impact Output (<code>sdg-impact-v1</code> · Unverified Estimate)</h2>
+              <pre id="sdg-json-preview" class="sdg-pre"></pre>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crawlable Reference Table & Real-Question FAQ (Always visible in initial HTML for SEO & AEO) -->
+      <section class="guide-section">
+        <div id="sizing-table" class="card">
+          <h2>Solar Cold Room &amp; PCM Thermal-Battery Sizing Reference</h2>
+          <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">
+            Quick reference sizing rules for locally built off-grid horticultural cold rooms (<code>UNVERIFIED</code> starting estimates—validate with the simulator above and a qualified local technician).
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="pcm-table-caption" class="table-wrapper">
+            <table class="spec-table">
+              <caption id="pcm-table-caption">Reference Micro Cold Room Sizing Tiers (1–5 Metric Tons)</caption>
+              <thead>
+                <tr>
+                  <th>Chamber Tier</th>
+                  <th>Volume</th>
+                  <th>Produce Load</th>
+                  <th>PCM Ice/Brine Bank</th>
+                  <th>Solar PV Array</th>
+                  <th>LFP Buffer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Micro Farm (Bio/EPS)</th>
+                  <td data-label="Volume">4 m³</td>
+                  <td data-label="Produce Load">250–400 kg</td>
+                  <td data-label="PCM Ice/Brine Bank">80–100 kg (~7.5–9.3 kWh)</td>
+                  <td data-label="Solar PV Array">0.8–1.0 kWp</td>
+                  <td data-label="LFP Buffer">1.2–1.6 kWh</td>
+                </tr>
+                <tr>
+                  <th>Co-op Market Hub (PIR)</th>
+                  <td data-label="Volume">6–8 m³</td>
+                  <td data-label="Produce Load">500–800 kg</td>
+                  <td data-label="PCM Ice/Brine Bank">140–180 kg (~12–16 kWh)</td>
+                  <td data-label="Solar PV Array">1.4–1.8 kWp</td>
+                  <td data-label="LFP Buffer">2.4–3.0 kWh</td>
+                </tr>
+                <tr>
+                  <th>Village Packhouse (Hot)</th>
+                  <td data-label="Volume">10–14 m³</td>
+                  <td data-label="Produce Load">1,000–2,000 kg</td>
+                  <td data-label="PCM Ice/Brine Bank">240–320 kg (~21–29 kWh)</td>
+                  <td data-label="Solar PV Array">2.2–3.2 kWp</td>
+                  <td data-label="LFP Buffer">3.6–5.0 kWh</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <section id="faq" class="card" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>What is a solar thermal-battery (PCM) cold room?</summary>
+              <p>
+                A solar thermal-battery cold room uses daytime solar power to freeze or super-chill sealed water or saltwater jugs (Phase Change Material) inside an insulated chamber. At night or during cloudy weather, the frozen PCM absorbs heat and holds fresh produce at 2 °C–8 °C for 16–36 hours using only a small electrical buffer battery.
+              </p>
+            </details>
+            <details open>
+              <summary>How much PCM ice or brine do you need per cubic meter of cold storage?</summary>
+              <p>
+                A common rule of thumb for 2 °C–8 °C horticultural micro cold rooms is 15–25 kg of clean water (0 °C) or 3–5% food-salt brine (-2.5 °C) PCM per cubic meter of chamber volume. Each kilogram of water PCM stores roughly 92.8 Wh (334 kJ) of latent cooling energy when frozen, cutting required lithium battery storage by roughly 60–80% compared to battery-only cold rooms.
+              </p>
+            </details>
+            <details>
+              <summary>How much does an open-source solar cold room cost compared to turnkey systems?</summary>
+              <p>
+                Commercial turnkey off-grid solar cold rooms often cost $15,000–$40,000+ USD. The open-source ESP32/Pico 2 controller, 3x DS18B20 probes, SSR/contactor, NC door switch, and protection kit targets roughly $90–$180 USD in locally sourced commodity parts, while a complete locally built 1–3 metric ton chamber plus cooling unit and PV array can be assembled at a fraction of commercial turnkey prices depending on local materials.
+              </p>
+            </details>
+            <details>
+              <summary>Why must the controller, relays, and battery be mounted outside the cold chamber?</summary>
+              <p>
+                Low-GWP natural refrigerants such as R290 (propane) and R600a are flammable gases, and cold chambers experience high humidity and condensation. Mounting the ESP32/Pico 2 controller, compressor relay/contactor, DC fuses, and LiFePO4 battery outside in a dry ventilated enclosure prevents electrical sparks inside the refrigerant zone and protects electronics from moisture.
+              </p>
+            </details>
+          </div>
+        </section>
+      </section>
+
+      <footer class="site-footer">
+        <span>Open Solar Cold Room Kit (v1) · MIT License · UN SDGs 1, 2, 7, 12, 13, 17</span>
+        <span>
+          <a href="https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/SAFETY.md">Safety</a> ·
+          <a href="https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/BOM.csv">BOM.csv</a> ·
+          <a href="https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/docs/SDG-IMPACT.md">SDG Impact</a> ·
+          <a href="./llms.txt">llms.txt</a>
+        </span>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

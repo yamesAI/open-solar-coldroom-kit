@@ -58,6 +58,7 @@ The controller outputs dry-contact / SSR control signals designed for qualified 
 | [firmware/](firmware/) | ESP32 / Pico 2 C++11 firmware (PlatformIO) + native PC unit tests |
 | [dashboard/](dashboard/) | Optional Pi Zero 2 W cold-chain logger & `sdg-impact-v1` exporter (Python) + pytest |
 | [cad/](cad/) | Parametric OpenSCAD mounts (controller enclosure, coil/wall probe clip, PCM jug airflow spacer) |
+| [sim/](sim/) | Optional browser 24h/48h thermal-battery sizing & solar cold-room simulator (Vite + TypeScript, SEO/AEO-ready) |
 
 ---
 
@@ -66,4 +67,10 @@ The controller outputs dry-contact / SSR control signals designed for qualified 
 ```bash
 cd firmware && pio test -e native
 cd dashboard && python3 -m pytest tests
+cd sim && npm test && npm run build
+```
+
+Optional browser simulator (local preview):
+```bash
+cd sim && npm install && npm run dev
 ```

@@ -1,0 +1,15 @@
+# Open Solar Cold Room Kit (OpenSourceAlternativeEnergy)
+
+> Open-source, MIT-licensed hardware, firmware, and build plans for an off-grid solar thermal-battery (Phase Change Material) micro cold room that preserves 1–5 metric tons of smallholder fresh produce or dairy in any country. Open plans only; not certified; nothing is sold.
+
+## Interactive Simulator
+- [24h/48h Thermal-Battery Sizing Simulator](https://open-solar-coldroom-kit.yamesai.workers.dev/): Interactive browser tool modeling chamber heat gain, PCM ice/brine freeze-melt cycles, solar PV + LFP buffer sizing, firmware defrost/door interlocks, and `sdg-impact-v1` output.
+
+## Core Documentation (GitHub)
+- [README & 5-Minute Overview](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/README.md)
+- [Safety & Compliance Notice](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/SAFETY.md): Walk-in entrapment safety latch, R290 flammable refrigerant clearance, electrical isolation, and food-safety limits.
+- [Build Guide](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/BUILD-GUIDE.md): Chamber insulation, PCM brine mixing, wiring, and bench dry-run checklist.
+- [Circularity BOM (CSV)](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/BOM.csv): 17-item locally adaptable parts list with repairability, salvage, and end-of-life notes.
+- [UN SDG Impact & Lifecycle Audit](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/docs/SDG-IMPACT.md)
+- [Telemetry Protocol & SDG Schema](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/docs/TELEMETRY.md)
+- [Cooperative Workshop Blueprint](https://github.com/yamesAI/open-solar-coldroom-kit/blob/main/docs/COOP-WORKSHOP.md)

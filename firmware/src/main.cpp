@@ -90,8 +90,15 @@ void setup() {
   Serial.begin(115200);
 #if defined(ARDUINO_ARCH_ESP32)
   Serial2.begin(115200, SERIAL_8N1, -1, PIN_UART_TX);
-  esp_task_wdt_init(5, true);
-  esp_task_wdt_add(nullptr);
+  {
+    esp_task_wdt_config_t wdt = {
+      .timeout_ms = 5000,
+      .idle_core_mask = 0,
+      .trigger_panic = true,
+    };
+    if (esp_task_wdt_reconfigure(&wdt) != ESP_OK) esp_task_wdt_init(&wdt);
+    esp_task_wdt_add(nullptr);
+  }
 #elif defined(ARDUINO_ARCH_RP2040)
   analogReadResolution(12);
   Serial1.begin(115200);
